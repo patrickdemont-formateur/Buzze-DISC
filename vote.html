@@ -231,9 +231,9 @@ input[type=text]:focus{border-color:#fff;outline:none}
     var elapsed = timed ? Math.max(0, srvNow() - v.ouvertA) : 0;
     var btns = ORDRE.map(function (id) {
       var p = P[id];
-      return '<button class="buzz" data-id="' + id + '" style="' + sty(id) + '" aria-label="' + esc(p.nom + " : " + (p.symbole || "")) + '">' +
+      return '<button class="buzz" data-id="' + id + '" style="' + sty(id) + '" aria-label="' + esc(p.nom) + '">' +
         '<span class="ck" aria-hidden="true"></span><span class="ic">' + C.icone(id) + '</span>' +
-        '<span class="l">' + id + '</span><span class="n">' + esc(p.nom) + '</span>' + (p.symbole ? '<span class="sy">' + esc(p.symbole) + "</span>" : "") + "</button>";
+        '<span class="l">' + id + '</span><span class="n">' + esc(p.nom) + '</span>'  + "</button>";
     }).join("");
     return '<div class="vtop"><div class="vt"><h1>Vidéo ' + (v.index + 1) + "</h1><span>Quel est son profil ?</span></div>" +
       (timed ? '<div class="clk" id="clk" data-fin="' + v.finA + '" role="timer" aria-label="Temps restant"><b id="clkn">' + clock(v.finA - srvNow()) + "</b></div>"

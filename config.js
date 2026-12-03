@@ -35,10 +35,8 @@
        '<rect x="14.5" y="24" width="9.5" height="9.5"/><rect x="33.5" y="24" width="9.5" height="9.5"/>' +
        '<rect x="5" y="33.5" width="9.5" height="9.5"/><rect x="24" y="33.5" width="9.5" height="9.5"/></g>' +
        '<rect x="5" y="5" width="38" height="38" rx="2"/>',
-    S: '<circle cx="14" cy="16" r="9"/><path d="M14 25v17M14 34l-5-4M14 31l5-4"/>' +
-       '<path d="M31 42c-1-9-3-17 3-23 5-5 13-2 12 6-1 6-8 8-8 14 0 4-5 6-7 3"/><path d="M37 25c0-3 4-3 4 0 0 3-3 3-3 6"/>',
-    I: '<circle cx="24" cy="13" r="6"/><path d="M24 4V1M24 22v3M33 13h3M15 13h-3M30.4 6.6l2.1-2.1M17.6 6.6l-2.1-2.1M17.6 19.4l-2.1 2.1M30.4 19.4l2.1 2.1"/>' +
-       '<ellipse cx="24" cy="33" rx="16" ry="5"/><path d="M24 38v6M17 44h14"/>'
+    S: '<path d="M11 29a8 8 0 0 1 3-15 10.5 10.5 0 0 1 20 0 8 8 0 0 1 3 15z"/><path d="M24 45V20M24 26l-6-5M24 23l6-5M17 45h14"/>',
+    I: '<circle cx="24" cy="24" r="9"/><path d="M24 3v6M24 39v6M3 24h6M39 24h6M9.2 9.2l4.2 4.2M34.6 34.6l4.2 4.2M9.2 38.8l4.2-4.2M34.6 13.4l4.2-4.2"/>'
   };
   CONFIG.icone = function (id) {
     return '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (DESSINS[id] || "") + "</svg>";
