@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12141C">
+<title>Buzzer DISC</title>
+<script src="config.js"></script>
+<style>
+:root{
+  --bg:#12141C; --bg2:#1B1F2C; --tx:#F2F4F8; --mu:#9BA3B8; --ln:#2C3142;
+  --font: ui-rounded, "SF Pro Rounded", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--tx);font-family:var(--font);overscroll-behavior:none;-webkit-text-size-adjust:100%}
+#app{min-height:100dvh;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom))}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* En-tête */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;margin-bottom:10px}
+.ttl{font-size:15px;font-weight:600;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who{background:var(--bg2);border:1px solid var(--ln);border-radius:999px;padding:8px 14px;font-size:15px;font-weight:600;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+#stage{flex:1;display:flex;flex-direction:column;min-height:0}
+
+/* Écrans simples (code, prénom, attente, résultat) */
+.center{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;max-width:440px;width:100%;margin:0 auto;padding-bottom:6vh}
+h1{font-size:clamp(28px,8vw,38px);line-height:1.1;font-weight:800;letter-spacing:-.01em}
+p.lead{font-size:18px;line-height:1.45;color:var(--mu)}
+label{font-size:15px;font-weight:600;color:var(--mu);display:block;margin-bottom:8px}
+input[type=text]{width:100%;background:var(--bg2);border:2px solid var(--ln);border-radius:16px;padding:16px 18px;font-size:22px;font-weight:600}
+input[type=text]:focus{border-color:#fff;outline:none}
+.go{width:100%;margin-top:14px;background:#fff;color:#12141C;border:0;border-radius:16px;padding:18px;font-size:19px;font-weight:800;box-shadow:0 6px 0 #9aa0b3;transition:transform .06s,box-shadow .06s}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 #9aa0b3}
+.err{min-height:1.4em;color:#FF9C92;font-size:16px;font-weight:600}
+
+/* Attente */
+.pulse{width:92px;height:92px;border-radius:50%;background:var(--bg2);border:2px solid var(--ln);position:relative;margin-bottom:6px}
+.pulse::before,.pulse::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #fff;opacity:0;animation:ring 2.4s ease-out infinite}
+.pulse::after{animation-delay:1.2s}
+@keyframes ring{0%{transform:scale(.7);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+
+/* Buzzer */
+.vhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.vhead h1{font-size:clamp(24px,7vw,32px)}
+.vhead span{color:var(--mu);font-size:15px;font-weight:600;white-space:nowrap}
+.tbar{height:8px;border-radius:99px;background:var(--bg2);overflow:hidden;margin-bottom:16px}
+.tbar i{display:block;height:100%;width:100%;background:#fff;border-radius:99px;transform-origin:left;transform:scaleX(var(--p,1))}
+.pad{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;min-height:0;padding-bottom:10px}
+.buzz{--c:#444;--ink:#fff;--cd:#222;position:relative;background:var(--c);color:var(--ink);border:0;border-radius:28px;
+  box-shadow:0 8px 0 var(--cd);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  transition:transform .06s,box-shadow .06s,opacity .2s;touch-action:manipulation;min-height:0}
+.buzz:active{transform:translateY(6px);box-shadow:0 2px 0 var(--cd)}
+.buzz .l{font-size:clamp(58px,21vw,116px);font-weight:900;line-height:1}
+.buzz .n{font-size:clamp(15px,4.4vw,21px);font-weight:700}
+.buzz .ck{position:absolute;top:10px;right:12px;width:30px;height:30px;border-radius:50%;background:#fff;color:#12141C;
+  font-size:18px;font-weight:900;display:none;align-items:center;justify-content:center}
+.pad.has-sel .buzz:not(.sel){opacity:.38}
+.buzz.sel{transform:translateY(6px);box-shadow:0 2px 0 var(--cd),inset 0 0 0 5px rgba(255,255,255,.92)}
+.buzz.sel .ck{display:flex}
+.buzz.pending .ck::before{content:"…"}
+.buzz.sel:not(.pending) .ck::before{content:"✓"}
+.pad.locked .buzz{pointer-events:none}
+.msg{min-height:44px;text-align:center;font-size:16px;line-height:1.35;color:var(--mu);font-weight:600;padding-top:4px}
+
+/* Résultat */
+.ans{display:flex;align-items:center;gap:16px;background:var(--bg2);border:1px solid var(--ln);border-radius:22px;padding:16px 18px}
+.pf{--c:#444;--ink:#fff;display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:16px;background:var(--c);color:var(--ink);font-size:32px;font-weight:900;flex:none}
+.ans b{display:block;font-size:22px}
+.ans small{color:var(--mu);font-size:15px;font-weight:600}
+.verdict{font-size:clamp(30px,9vw,42px);font-weight:900;line-height:1.05}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:34px 1fr 44px;align-items:center;gap:10px;font-size:15px;font-weight:700}
+.row .pf{width:34px;height:34px;font-size:18px;border-radius:10px}
+.row .bar{height:16px;border-radius:8px;background:var(--bg2);overflow:hidden}
+.row .bar i{display:block;height:100%;width:0;background:var(--c);border-radius:0 8px 8px 0;transition:width .9s cubic-bezier(.16,1,.3,1)}
+.row.good .bar{outline:2px solid #fff;outline-offset:2px}
+.row span:last-child{text-align:right;color:var(--mu)}
+
+#net{text-align:center;font-size:14px;font-weight:600;color:#FFD08A;min-height:20px;padding-top:6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top" id="head" hidden></header>
+  <main id="stage"></main>
+  <div id="net" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var C = window.DISC;
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); };
+  var P = {}; C.PROFILS.forEach(function (p) { P[p.id] = p; });
+  var sty = function (id) { return "--c:var(--c-" + id + ");--ink:var(--ink-" + id + ");--cd:var(--cd-" + id + ")"; };
+
+  var stage = $("#stage"), head = $("#head"), net = $("#net");
+  var code = (new URL(location.href).searchParams.get("s") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  var me = null, st = null, offset = 0, errs = 0, viewKey = "", pending = null, wake = null, timer = null, soon = false;
+
+  /* ---------- stockage local ---------- */
+  function loadMe() { try { return JSON.parse(localStorage.getItem("discbuzz:" + code)) || null; } catch (e) { return null; } }
+  function saveMe() { try { localStorage.setItem("discbuzz:" + code, JSON.stringify(me)); } catch (e) {} }
+
+  /* ---------- réseau ---------- */
+  function call(action, params, post) {
+    if (!C.SCRIPT_URL || /^COLLER/.test(C.SCRIPT_URL)) return Promise.reject(Object.assign(new Error("L’application n’est pas encore configurée (config.js)."), { code: "CONF" }));
+    var ctrl = new AbortController(), to = setTimeout(function () { ctrl.abort(); }, 9000);
+    var t0 = Date.now(), req;
+    var data = Object.assign({ a: action, code: code }, params || {});
+    if (post) req = fetch(C.SCRIPT_URL, { method: "POST", body: JSON.stringify(data), signal: ctrl.signal });
+    else { var q = new URLSearchParams(data); q.set("_", Date.now()); req = fetch(C.SCRIPT_URL + "?" + q.toString(), { signal: ctrl.signal }); }
+    return req.then(function (r) { return r.json(); }).then(function (j) {
+      clearTimeout(to);
+      if (j.now) offset = j.now - (t0 + Date.now()) / 2;
+      if (!j.ok) { var e = new Error(j.erreur || "Erreur"); e.code = j.code; throw e; }
+      return j;
+    }, function (e) { clearTimeout(to); throw e; });
+  }
+  function srvNow() { return Date.now() + offset; }
+
+  /* ---------- écrans ---------- */
+  function view(html, key) { if (viewKey !== key) { stage.innerHTML = html; viewKey = key; return true; } return false; }
+
+  function showCode(msg) {
+    head.hidden = true;
+    view('<section class="center"><h1>Rejoindre une session</h1>' +
+      '<form id="fcode" autocomplete="off"><label for="c">Code de la session</label>' +
+      '<input id="c" type="text" maxlength="8" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text">' +
+      '<button class="go" type="submit">Continuer</button></form><p class="err" id="e"></p></section>', "code");
+    $("#e").textContent = msg || "";
+    $("#fcode").onsubmit = function (ev) {
+      ev.preventDefault();
+      var c = $("#c").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+      if (!c) return;
+      var u = new URL(location.href); u.searchParams.set("s", c); location.href = u.href;
+    };
+  }
+
+  function showJoin(msg) {
+    head.hidden = true;
+    view('<section class="center"><h1>Quel est votre prénom ?</h1>' +
+      '<p class="lead">Il s’affichera dans la liste de l’animateur.</p>' +
+      '<form id="fj" autocomplete="off"><label for="p">Prénom</label>' +
+      '<input id="p" type="text" maxlength="30" autocomplete="given-name" autocapitalize="words">' +
+      '<button class="go" type="submit">Rejoindre</button></form><p class="err" id="e"></p></section>', "join");
+    $("#e").textContent = msg || "";
+    $("#fj").onsubmit = function (ev) {
+      ev.preventDefault();
+      var v = $("#p").value.trim(); if (!v) return;
+      var b = $(".go"); b.disabled = true; b.textContent = "Connexion…";
+      call("rejoindre", { prenom: v, pid: me && me.pid }, true).then(function (j) {
+        me = { pid: j.pid, prenom: j.prenom }; saveMe(); start();
+      }, function (e) { b.disabled = false; b.textContent = "Rejoindre"; $("#e").textContent = e.message; });
+    };
+  }
+
+  function paintHead() {
+    head.hidden = false;
+    head.innerHTML = '<div class="ttl">' + esc(st.titre) + '</div><button class="who" id="who" aria-label="Modifier mon prénom">' + esc(me.prenom) + '</button>';
+    $("#who").onclick = function () {
+      var n = prompt("Votre prénom", me.prenom);
+      if (n && n.trim() && n.trim() !== me.prenom) {
+        call("rejoindre", { prenom: n.trim(), pid: me.pid }, true).then(function (j) { me.prenom = j.prenom; saveMe(); paintHead(); }, function (e) { net.textContent = e.message; });
+      }
+    };
+  }
+
+  function waitHTML() {
+    var v = st.video, txt = "La session va démarrer.";
+    if (v) txt = "Vidéo " + (v.index + 1) + " sur " + st.nbVideos + " terminée. Patientez pour la suivante.";
+    return '<section class="center"><div class="pulse" aria-hidden="true"></div><h1>En attente de la vidéo</h1><p class="lead">' + esc(txt) + '</p></section>';
+  }
+
+  function openHTML() {
+    var v = st.video;
+    var btns = C.PROFILS.map(function (p) {
+      return '<button class="buzz" data-id="' + p.id + '" style="' + sty(p.id) + '" aria-label="' + esc(p.nom) + '">' +
+        '<span class="ck" aria-hidden="true"></span><span class="l">' + p.id + '</span><span class="n">' + esc(p.nom) + '</span></button>';
+    }).join("");
+    return '<div class="vhead"><h1>Vidéo ' + (v.index + 1) + '</h1><span>Quel est son profil ?</span></div>' +
+      (v.finA ? '<div class="tbar" data-fin="' + v.finA + '" data-start="' + v.ouvertA + '"><i></i></div>' : '') +
+      '<div class="pad" id="pad">' + btns + '</div><p class="msg" id="msg" aria-live="polite"></p>';
+  }
+
+  function myAnswerHTML(label) {
+    var id = st.monVote;
+    if (!id) return '<div class="ans"><div><b>Pas de réponse</b><small>' + label + '</small></div></div>';
+    return '<div class="ans"><span class="pf" style="' + sty(id) + '">' + id + '</span><div><b>' + esc(P[id].nom) + '</b><small>' + label + '</small></div></div>';
+  }
+
+  function closedHTML() {
+    return '<section class="center"><h1>Vote clos</h1>' + myAnswerHTML("Votre réponse") + '<p class="lead">Le résultat va s’afficher à l’écran.</p></section>';
+  }
+
+  function resultHTML() {
+    var v = st.video, id = st.monVote, h = v.histo || {}, tot = v.total || 0, b = v.bonne;
+    var html = '<section class="center">';
+    if (b) {
+      var ok = id === b;
+      html += '<h1 class="verdict">' + (ok ? "Bien vu !" : (id ? "Raté." : "Pas de réponse.")) + '</h1>';
+      html += '<div class="ans"><span class="pf" style="' + sty(b) + '">' + b + '</span><div><b>' + esc(P[b].nom) + '</b><small>Bonne réponse</small></div></div>';
+      if (id && !ok) html += myAnswerHTML("Votre réponse");
+    } else {
+      html += '<h1>Résultat</h1>' + myAnswerHTML("Votre réponse");
+    }
+    html += '<div class="rows" aria-label="Répartition des réponses">' + C.PROFILS.map(function (p) {
+      var n = h[p.id] || 0, pc = tot ? Math.round(n / tot * 100) : 0;
+      return '<div class="row' + (b === p.id ? " good" : "") + '" style="' + sty(p.id) + '"><span class="pf">' + p.id + '</span>' +
+        '<span class="bar"><i data-w="' + pc + '%"></i></span><span>' + pc + ' %</span></div>';
+    }).join("") + '</div></section>';
+    return html;
+  }
+
+  function paint() {
+    var v = st.video, key, html;
+    paintHead();
+    if (st.archive) { key = "arch"; html = '<section class="center"><h1>Session terminée</h1><p class="lead">Cette session est archivée.</p></section>'; }
+    else if (!v || v.etat === "attente") { key = "wait"; html = waitHTML(); }
+    else if (v.etat === "ouvert") { key = "open:" + v.index + ":" + v.ouvertA; html = openHTML(); }
+    else if (!v.revele) { key = "clos:" + v.index + ":" + (st.monVote || "-"); html = closedHTML(); }
+    else { key = "res:" + v.index + ":" + v.total + ":" + (st.monVote || "-"); html = resultHTML(); }
+    if (view(html, key)) {
+      if (key.indexOf("res:") === 0) requestAnimationFrame(function () { requestAnimationFrame(function () {
+        stage.querySelectorAll(".bar i").forEach(function (i) { i.style.width = i.dataset.w; }); }); });
+      if (key.indexOf("open:") === 0) pending = null;
+    }
+    if (key.indexOf("open:") === 0) refreshSel();
+  }
+
+  /* ---------- buzzer ---------- */
+  function refreshSel() {
+    var pad = $("#pad"); if (!pad) return;
+    var cur = pending ? pending.id : st.monVote;
+    pad.classList.toggle("has-sel", !!cur);
+    pad.querySelectorAll(".buzz").forEach(function (b) {
+      b.classList.toggle("sel", b.dataset.id === cur);
+      b.classList.toggle("pending", !!(pending && pending.etat === "envoi" && b.dataset.id === cur));
+    });
+    var over = st.video.finA && srvNow() > st.video.finA;
+    pad.classList.toggle("locked", !!over || (!st.modif && !!st.monVote));
+    var msg = $("#msg");
+    if (over) msg.textContent = "Temps écoulé.";
+    else if (pending && pending.etat === "envoi") msg.textContent = "Envoi…";
+    else if (pending && pending.etat === "echec") msg.textContent = "Réseau instable : touchez à nouveau pour renvoyer.";
+    else if (!cur) msg.textContent = "Touchez le profil qui correspond.";
+    else msg.textContent = st.modif ? "Réponse enregistrée. Vous pouvez la changer jusqu’à la clôture." : "Réponse enregistrée.";
+  }
+
+  function sendVote(id) {
+    var v = st.video; if (!v || v.etat !== "open" && v.etat !== "ouvert") return;
+    if (navigator.vibrate) navigator.vibrate(25);
+    var mine = { id: id, etat: "envoi" }; pending = mine; refreshSel();
+    var tries = 0;
+    (function go() {
+      call("voter", { pid: me.pid, video: v.index, choix: id }, true).then(function (j) {
+        if (pending === mine) pending = null;
+        st.monVote = j.choix; refreshSel();
+      }, function (e) {
+        if (e.code === "CLOSED" || e.code === "ARCHIVE") { if (pending === mine) pending = null; refreshSel(); soonPoll(); return; }
+        if (e.code === "UNKNOWN") { me = null; try { localStorage.removeItem("discbuzz:" + code); } catch (x) {} showJoin(e.message); return; }
+        if (++tries < 3) return setTimeout(go, 500 * tries);
+        if (pending === mine) { mine.etat = "echec"; refreshSel(); }
+      });
+    })();
+  }
+
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest(".buzz");
+    if (b && !b.closest(".locked")) sendVote(b.dataset.id);
+  });
+
+  /* ---------- minuteur ---------- */
+  setInterval(function () {
+    var el = document.querySelector("[data-fin]");
+    if (!el) return;
+    var fin = +el.dataset.fin, start = +el.dataset.start, rest = fin - srvNow();
+    el.style.setProperty("--p", Math.max(0, Math.min(1, rest / (fin - start))));
+    if (rest <= 0 && $("#pad") && !$("#pad").classList.contains("locked")) refreshSel();
+    if (rest < -1700) soonPoll();
+  }, 100);
+
+  /* ---------- interrogation du serveur ---------- */
+  function soonPoll() { if (soon) return; soon = true; clearTimeout(timer); timer = setTimeout(tick, 150); }
+
+  function tick() {
+    soon = false;
+    call("etat", { pid: me.pid }).then(function (j) {
+      errs = 0; net.textContent = ""; st = j; paint();
+    }, function (e) {
+      if (e.code === "NOT_FOUND") { me = null; showCode(e.message); return "stop"; }
+      if (e.code === "CONF") { head.hidden = true; view('<section class="center"><h1>Configuration manquante</h1><p class="lead">' + esc(e.message) + '</p></section>', "conf"); return "stop"; }
+      errs++; if (errs >= 2) net.textContent = "Connexion instable… nouvelle tentative.";
+    }).then(function (r) {
+      if (r === "stop") return;
+      var base = (st && st.video && st.video.etat === "ouvert") ? C.SONDAGE_MS.vote : C.SONDAGE_MS.attente;
+      if (document.hidden) base = Math.max(base, 5000);
+      var d = errs ? Math.min(10000, 1500 * (errs + 1)) : base;
+      clearTimeout(timer); timer = setTimeout(tick, d + Math.random() * 400);
+    });
+  }
+
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) { if (me && st) soonPoll(); getWake(); }
+  });
+
+  function getWake() {
+    try { if ("wakeLock" in navigator && !document.hidden) navigator.wakeLock.request("screen").then(function (w) { wake = w; }, function () {}); } catch (e) {}
+  }
+
+  function start() { st = null; viewKey = ""; getWake(); clearTimeout(timer); tick(); }
+
+  /* ---------- démarrage ---------- */
+  if (!code) showCode();
+  else {
+    me = loadMe();
+    if (me && me.pid) start(); else showJoin();
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12141C">
+<title>Buzzer DISC</title>
+<script src="config.js"></script>
+<style>
+:root{--font: ui-rounded, "SF Pro Rounded", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#12141C;color:#F2F4F8;font-family:var(--font);display:flex;align-items:center;justify-content:center;padding:24px}
+main{width:100%;max-width:420px;display:flex;flex-direction:column;gap:22px}
+.mark{display:grid;grid-template-columns:repeat(2,64px);gap:10px}
+.mark i{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:18px;font-style:normal;font-weight:900;font-size:32px;box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.mark i:nth-child(1){background:var(--c-D);color:var(--ink-D)}.mark i:nth-child(2){background:var(--c-I);color:var(--ink-I)}
+.mark i:nth-child(3){background:var(--c-S);color:var(--ink-S)}.mark i:nth-child(4){background:var(--c-C);color:var(--ink-C)}
+h1{font-size:clamp(34px,9vw,44px);line-height:1.05;font-weight:850;letter-spacing:-.02em}
+p{color:#9BA3B8;font-size:18px;line-height:1.45}
+label{display:block;font-size:15px;font-weight:650;color:#9BA3B8;margin-bottom:8px}
+input{width:100%;background:#1B1F2C;border:2px solid #2C3142;border-radius:16px;padding:16px 18px;font:inherit;font-size:24px;font-weight:700;letter-spacing:.12em;color:#fff;text-transform:uppercase}
+input:focus{border-color:#fff;outline:none}
+button{width:100%;margin-top:14px;background:#fff;color:#12141C;border:0;border-radius:16px;padding:18px;font:inherit;font-size:19px;font-weight:800;box-shadow:0 6px 0 #9aa0b3;cursor:pointer}
+button:active{transform:translateY(4px);box-shadow:0 2px 0 #9aa0b3}
+a{color:#9BA3B8;font-size:15px;font-weight:600;text-align:center}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <div class="mark" aria-hidden="true"><i>D</i><i>I</i><i>S</i><i>C</i></div>
+  <div><h1>Buzzer DISC</h1><p>Votez avec votre téléphone pour identifier le profil de chaque vidéo.</p></div>
+  <form id="f" autocomplete="off">
+    <label for="c">Code de la session</label>
+    <input id="c" maxlength="8" autocapitalize="characters" autocorrect="off" spellcheck="false">
+    <button type="submit">Rejoindre</button>
+  </form>
+  <a href="animateur.html">Espace animateur</a>
+</main>
+<script>
+document.getElementById("f").onsubmit = function (e) {
+  e.preventDefault();
+  var c = document.getElementById("c").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (c) location.href = new URL("vote.html?s=" + encodeURIComponent(c), location.href).href;
+};
+</script>
+</body>
+</html>
