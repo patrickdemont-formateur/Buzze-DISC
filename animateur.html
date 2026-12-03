@@ -71,20 +71,46 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .rbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .rt{display:flex;align-items:center;gap:12px;flex-wrap:wrap;flex:1;min-width:220px}
 .rt h1{font-size:26px}
-.ins{font-weight:700;font-variant-numeric:tabular-nums}
-.ins small{display:block;color:var(--mu);font-weight:600;font-size:13px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:6px}
-.vchip{flex:none;display:flex;align-items:center;gap:8px;background:var(--sf);border:1.5px solid var(--ln);border-radius:14px;padding:8px 12px;min-height:46px;font-weight:700}
-.vchip:hover{border-color:var(--ln2)}
-.vchip.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
-.vchip .st{font-size:13px;width:16px;text-align:center}
-.vchip .st.live{animation:blink 1.1s ease-in-out infinite}
+.rtools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ins{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--ln2);border-radius:99px;padding:8px 14px;font-weight:600;color:var(--mu);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ins b{color:var(--tx);font-size:17px}
+.btn .ic{flex:none;width:20px;height:20px}
+.btn.qr{border:2.5px solid var(--ink);font-weight:750}
+.btn.qr:hover{background:#F4F6FA}
+.btn.proj{font-size:17px;min-height:50px;padding:10px 22px;border-radius:14px;box-shadow:0 4px 0 #000}
+.btn.proj:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
+.steps{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:14px 12px 6px;margin-bottom:16px}
+.steps-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:0 8px;font-size:14px;font-weight:650;color:var(--mu)}
+.steps-h b{color:var(--tx);font-size:16px;font-variant-numeric:tabular-nums}
+.steps-l{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:14px 0 10px}
+.vchip{flex:1 0 100px;max-width:160px;position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;padding:0 4px;border-radius:12px;scroll-snap-align:center;color:var(--mu);font-weight:700}
+.vchip::before,.vchip::after{content:"";position:absolute;top:21px;height:3px;background:var(--ln2)}
+.vchip::before{left:0;right:50%}
+.vchip::after{left:50%;right:0}
+.vchip:first-child::before,.vchip:last-child::after{display:none}
+.vchip.rl::before,.vchip.rr::after{background:var(--ink)}
+.vchip .nd{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2.5px solid var(--ln2);color:var(--mu);font-size:17px;font-weight:800;transition:background .2s,border-color .2s}
+.vchip .nd svg{width:22px;height:22px}
+.vchip:hover .nd{border-color:var(--ink)}
+.vchip.live .nd{background:var(--ink);border-color:var(--ink);color:#fff}
+.vchip.live .nd::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--ink);animation:pingr 1.8s ease-out infinite}
+.vchip.closed .nd{border-radius:13px;border-color:var(--ink);color:var(--ink)}
+.vchip.done .nd{background:var(--ink);border-color:var(--ink);color:#fff}
+.vchip.on .nd{box-shadow:0 0 0 3px var(--sf),0 0 0 6px var(--ink)}
+.vchip .lb{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.vchip.on .lb{color:var(--tx);font-weight:800}
+.vchip .mt{min-height:24px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--mu);font-variant-numeric:tabular-nums}
+@keyframes pingr{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.55);opacity:0}}
 @keyframes blink{50%{opacity:.25}}
 .pf{--c:#999;--ink:#fff;display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 4px;border-radius:8px;background:var(--c);color:var(--ink);font-weight:850;font-size:15px}
 .pf.s{min-width:20px;height:20px;border-radius:6px;font-size:12px}
-.tabs{display:flex;gap:4px;border-bottom:2px solid var(--ln);margin-bottom:20px}
-.tabs button{border:0;background:transparent;padding:12px 18px;font-weight:700;color:var(--mu);border-bottom:3px solid transparent;margin-bottom:-2px;min-height:46px}
-.tabs button[aria-selected=true]{color:var(--tx);border-bottom-color:var(--ink)}
+.tabsw{position:sticky;top:0;z-index:20;background:var(--bg);padding:6px 0 12px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#DDE2EB;border-radius:18px;padding:5px}
+.tabs button{display:flex;align-items:center;justify-content:center;gap:9px;border:0;background:transparent;border-radius:13px;min-height:52px;font-weight:750;font-size:17px;color:var(--mu);transition:background .15s,color .15s}
+.tabs button .ic{flex:none;width:22px;height:22px}
+.tabs button:hover{color:var(--tx);background:rgba(255,255,255,.6)}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff;box-shadow:0 3px 8px rgba(21,24,35,.28)}
+@media(max-width:520px){.tabs button{font-size:15px;gap:6px}.tabs button .ic{width:20px;height:20px}}
 .panel{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:22px}
 .vgrid{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
 @media(max-width:860px){.vgrid{grid-template-columns:1fr}}
@@ -111,7 +137,10 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .clock{display:flex;align-items:center;gap:14px;margin-top:16px}
 .clock .cd-text{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;min-width:86px}
 .clock .cd-bar{flex:1;height:10px;border-radius:99px;background:#E3E7EF;overflow:hidden}
-.clock .cd-bar i{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(var(--p,1));border-radius:99px}
+.clock .cd-bar i{display:block;height:100%;width:100%;background:var(--ink);border-radius:99px}
+.drain{transform-origin:left;animation-name:drain;animation-timing-function:linear;animation-fill-mode:forwards}
+@keyframes drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes ringdrain{from{stroke-dashoffset:0}to{stroke-dashoffset:553}}
 .who{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .who span{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:5px 12px;font-size:14.5px;font-weight:600;border:1.5px solid var(--ln2);color:var(--mu);background:#fff}
 .who span.v{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -215,7 +244,7 @@ dialog::backdrop{background:rgba(15,18,30,.55)}
 #proj.show-ctl .pctl{opacity:1}
 #proj .pctl button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:650}
 #proj .pctl button:hover{background:rgba(255,255,255,.22)}
-#proj .pbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 40px 30px;text-align:center;min-height:0}
+#proj .pbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 40px 100px;text-align:center;min-height:0}
 #proj h2{font-size:clamp(38px,6.2vw,92px);font-weight:850;line-height:1.02;letter-spacing:-.02em}
 #proj .psub{font-size:clamp(20px,2.4vw,34px);color:#B9C0D4;font-weight:600;margin-top:12px}
 .pw{display:flex;align-items:center;gap:clamp(30px,6vw,90px);flex-wrap:wrap;justify-content:center}
@@ -236,7 +265,7 @@ dialog::backdrop{background:rgba(15,18,30,.55)}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:10}
 .ring .rb{stroke:rgba(255,255,255,.15)}
-.ring .rf{stroke:#fff;stroke-linecap:round;stroke-dasharray:553}
+.ring .rf{stroke:#fff;stroke-linecap:round;stroke-dasharray:553;stroke-dashoffset:0;animation-name:ringdrain;animation-timing-function:linear;animation-fill-mode:forwards}
 .ring .cd-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(48px,8vh,84px);font-weight:850;font-variant-numeric:tabular-nums}
 .pqr{position:absolute;right:28px;bottom:26px;display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:800;letter-spacing:.1em}
 .pqr div{width:clamp(96px,13vh,150px);background:#fff;border-radius:12px;padding:7px}
@@ -245,7 +274,15 @@ dialog::backdrop{background:rgba(15,18,30,.55)}
 .psheet .psh-t{font-size:clamp(20px,2.4vw,32px);font-weight:800;margin-bottom:4px;text-align:left}
 .psheet .psh-s{font-size:clamp(16px,1.8vw,24px);color:var(--mu);font-weight:600;text-align:left}
 .pkey{position:absolute;left:34px;bottom:26px;font-size:15px;color:#8089A3}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.pnav{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:12px;align-items:center;opacity:0;transition:opacity .3s}
+#proj.show-ctl .pnav,#proj .pnav:focus-within{opacity:1}
+#proj .pnav button{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:14px;padding:13px 20px;font-weight:700;font-size:18px;min-height:54px}
+#proj .pnav button:hover{background:rgba(255,255,255,.26)}
+#proj .pnav #pa{background:#fff;color:#12141C;padding:13px 28px;font-weight:800}
+#proj .pnav #pa:hover{background:#E9ECF4}
+#proj .pnav button:disabled{opacity:.35;cursor:not-allowed}
+#proj .pnav .ic{width:20px;height:20px}
+@media(prefers-reduced-motion:reduce){*:not(.tick),*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -264,9 +301,19 @@ var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, f
 var P = {}; C.PROFILS.forEach(function (p) { P[p.id] = p; });
 var IDS = C.PROFILS.map(function (p) { return p.id; });
 var sty = function (id) { return "--c:var(--c-" + id + ");--ink:var(--ink-" + id + ")"; };
+var svg = function (p) { return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + "</svg>"; };
+var ICO = {
+  reglages: svg('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'),
+  video: svg('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>'),
+  bilan: svg('<path d="M3 20h18M6 20v-7M12 20V5M18 20v-10"/>'),
+  qr: svg('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4"/>'),
+  proj: svg('<rect x="2.5" y="4" width="19" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'),
+  check: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
+  prev: svg('<path d="M15 5l-7 7 7 7"/>')
+};
 var pf = function (id, small) { return '<span class="pf' + (small ? " s" : "") + '" style="' + sty(id) + '">' + id + "</span>"; };
 
-var ST = { cle: "", liste: [], filtre: "active", code: null, suivi: null, offset: 0, tab: "video", sel: 0, selInit: false,
+var ST = { cle: "", liste: [], filtre: "active", code: null, suivi: null, offset: 0, tab: null, liveKey: "", stepsSig: "", stepSel: -1, sel: 0, selInit: false,
   bilan: null, bilanSig: "", bilanAt: 0, mut: 0, inflight: 0, polling: false, proj: false, forceQR: false, timer: null,
   detOpen: false, lastLive: "", projKey: "", seen: {}, ctlTimer: null };
 try { ST.cle = sessionStorage.getItem("disc_cle") || ""; } catch (e) {}
@@ -414,17 +461,19 @@ function dlgCreer() {
 
 /* =============== Régie =============== */
 function ouvrirRegie(code, tab) {
-  stopPoll(); ST.code = code; ST.tab = tab || "video"; ST.suivi = null; ST.selInit = false; ST.sel = 0; ST.bilan = null; ST.bilanSig = ""; ST.lastLive = ""; ST.detOpen = false; ST.seen = {};
+  stopPoll(); ST.code = code; ST.tab = tab || null; ST.suivi = null; ST.selInit = false; ST.sel = 0; ST.bilan = null; ST.bilanSig = ""; ST.lastLive = ""; ST.liveKey = ""; ST.stepsSig = ""; ST.stepSel = -1; ST.detOpen = false; ST.seen = {};
   $("#view").innerHTML = '<div class="wrap"><header class="rbar"><button class="btn ghost" id="back">← Sessions</button>' +
     '<div class="rt"><h1 id="rtitre"></h1><span class="code" id="rcode"></span><span id="rtag"></span></div>' +
-    '<div class="ins" id="rins"></div><button class="btn" id="bqr">QR code</button><button class="btn pri" id="bproj">Projeter</button></header>' +
-    '<nav class="chips" id="chips" aria-label="Vidéos"></nav>' +
-    '<div class="tabs" role="tablist"><button role="tab" data-t="video">Vidéo</button><button role="tab" data-t="bilan">Bilan</button><button role="tab" data-t="reglages">Réglages</button></div>' +
+    '<div class="rtools"><span class="ins" id="rins"></span><button class="btn qr" id="bqr">' + ICO.qr + 'QR code</button><button class="btn pri proj" id="bproj">' + ICO.proj + 'Projeter</button></div></header>' +
+    '<div class="tabsw"><div class="tabs" role="tablist" aria-label="Sections">' +
+    [["reglages", "Réglages"], ["video", "Vidéo"], ["bilan", "Bilan"]].map(function (t) { return '<button role="tab" data-t="' + t[0] + '">' + ICO[t[0]] + "<span>" + t[1] + "</span></button>"; }).join("") + '</div></div>' +
+    '<section class="steps" id="steps" aria-label="Progression des vidéos"><div class="steps-h" id="steps-h"></div><nav class="steps-l" id="steps-l"></nav></section>' +
     '<section id="tabc"></section></div>';
   $("#back").onclick = function () { loadListe().then(showListe).catch(function () { showListe(); }); };
   $("#bqr").onclick = dlgQR;
   $("#bproj").onclick = openProj;
   $$(".tabs button").forEach(function (b) { b.onclick = function () { setTab(b.dataset.t); }; });
+  $("#steps-l").onclick = function (ev) { var b = ev.target.closest && ev.target.closest(".vchip"); if (b) selectVideo(+b.dataset.i); };
   $("#tabc").innerHTML = '<p class="empty">Chargement…</p>';
   poll(true).then(function () { document.title = "Buzzer DISC — " + (ST.suivi ? ST.suivi.session.titre : code); });
   ST.timer = setInterval(function () { poll(false); }, C.SONDAGE_MS.animateur);
@@ -452,7 +501,10 @@ function applySuivi(j) {
   if (!ST.selInit) { ST.sel = j.session.courant >= 0 ? j.session.courant : 0; ST.selInit = true; }
   if (ST.sel > n - 1) ST.sel = n - 1;
   paintHeader(); paintChips();
-  if (first) setTab(ST.tab); else paintTab();
+  if (first) {
+    if (!ST.tab) ST.tab = (j.videos.every(function (v) { return v.etat === "attente"; }) && !j.participants.length) ? "reglages" : "video";
+    setTab(ST.tab);
+  } else paintTab();
   if (ST.proj) paintProj();
 }
 
@@ -460,19 +512,43 @@ function paintHeader() {
   var s = ST.suivi.session, ins = ST.suivi.participants.length;
   $("#rtitre").textContent = s.titre; $("#rcode").textContent = s.code;
   $("#rtag").innerHTML = s.etat !== "active" ? '<span class="tag">Archivée</span>' : "";
-  $("#rins").innerHTML = ins + " / " + s.nbParticipants + "<small>inscrits</small>";
+  $("#rins").innerHTML = "<b>" + ins + "</b> / " + s.nbParticipants + " connecté" + (s.nbParticipants > 1 ? "s" : "");
 }
 
-function stateGlyph(v) { return v.etat === "ouvert" ? '<span class="st live">●</span>' : v.etat === "clos" ? '<span class="st">' + (v.revele ? "✓" : "■") + "</span>" : '<span class="st">○</span>'; }
+function selectVideo(i) {
+  ST.sel = i; ST.lastLive = ""; ST.liveKey = ""; ST.bilanSig = "";
+  if (ST.tab !== "video") setTab("video"); else { paintChips(); paintVideoStatic(); }
+}
 function paintChips() {
-  $("#chips").innerHTML = ST.suivi.videos.map(function (v, i) {
-    return '<button class="vchip' + (i === ST.sel ? " on" : "") + '" data-i="' + i + '" aria-label="Vidéo ' + (i + 1) + '">' + stateGlyph(v) + "<span>" + (i + 1) + "</span>" + (v.bonne ? pf(v.bonne, true) : "") + "</button>";
+  var el = $("#steps-l"); if (!el || !ST.suivi) return;
+  var vs = ST.suivi.videos, played = vs.filter(function (v) { return v.etat === "clos"; }).length;
+  var etats = { attente: "en attente", ouvert: "vote ouvert", clos: "vote clos" };
+  var html = vs.map(function (v, i) {
+    var done = v.etat === "clos" && v.revele, reached = v.etat !== "attente", nr = vs[i + 1] && vs[i + 1].etat !== "attente";
+    var cls = "vchip" + (i === ST.sel ? " on" : "") + (v.etat === "ouvert" ? " live" : done ? " done" : v.etat === "clos" ? " closed" : "") + (reached ? " rl" : "") + (nr ? " rr" : "");
+    var t = v.titre && !/^Vidéo \d+$/.test(v.titre) ? v.titre : "Vidéo " + (i + 1), meta = "";
+    if (v.etat === "ouvert") meta = "En cours";
+    else {
+      if (v.bonne) meta += pf(v.bonne, true);
+      if (v.etat === "clos") {
+        if (v.bonne && v.nbVotes && v.histo) meta += '<span title="Part de bonnes réponses">✓ ' + Math.round(v.histo[v.bonne] / v.nbVotes * 100) + " %</span>";
+        else if (v.nbVotes) meta += "<span>" + v.nbVotes + " rép.</span>";
+      }
+    }
+    return '<button type="button" class="' + cls + '" data-i="' + i + '" aria-label="Vidéo ' + (i + 1) + ", " + (done ? "résultat affiché" : etats[v.etat]) + '"' + (i === ST.sel ? ' aria-current="step"' : "") + ">" +
+      '<span class="nd">' + (done ? ICO.check : i + 1) + '</span><span class="lb">' + esc(t) + '</span><span class="mt">' + meta + "</span></button>";
   }).join("");
-  $$(".vchip").forEach(function (b) { b.onclick = function () { ST.sel = +b.dataset.i; ST.lastLive = ""; ST.bilanSig = ""; if (ST.tab !== "video") setTab("video"); else { paintChips(); paintVideoStatic(); } }; });
+  var sig = html + "|" + played;
+  if (ST.stepsSig !== sig) {
+    ST.stepsSig = sig; el.innerHTML = html;
+    $("#steps-h").innerHTML = "<span>Progression</span><span><b>" + played + " / " + vs.length + "</b> jouée" + (played > 1 ? "s" : "") + "</span>";
+  }
+  var on = $(".vchip.on", el);
+  if (on && ST.stepSel !== ST.sel) { ST.stepSel = ST.sel; el.scrollTo({ left: Math.max(0, on.offsetLeft - (el.clientWidth - on.offsetWidth) / 2), behavior: "smooth" }); }
 }
 
 function setTab(t) {
-  ST.tab = t; ST.lastLive = "";
+  ST.tab = t; ST.lastLive = ""; ST.liveKey = "";
   $$(".tabs button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.t === t); });
   $("#tabc").innerHTML = "";
   if (!ST.suivi) return;
@@ -501,7 +577,7 @@ function paintVideoStatic() {
   $("#vt").onchange = function () { majVideo(ST.sel, { titre: this.value }); };
   $("#vd").onchange = function () { majVideo(ST.sel, { duree: this.value === "" ? null : +this.value }); };
   $$("#vb button").forEach(function (b) { b.onclick = function () { majVideo(ST.sel, { bonne: b.dataset.id || null }); }; });
-  syncStatic(); ST.lastLive = ""; paintVideoLive();
+  syncStatic(); ST.lastLive = ""; ST.liveKey = ""; paintVideoLive();
 }
 function syncStatic() {
   var v = ST.suivi.videos[ST.sel]; if (!v || !$("#vt")) return;
@@ -545,12 +621,13 @@ function primaryFor(v) {
 function liveHTML() {
   var S = ST.suivi, s = S.session, v = S.videos[ST.sel], arch = s.etat !== "active", ins = S.participants.length, h = pill(v);
   if (v.etat === "ouvert") {
-    var pct = ins ? Math.min(100, v.nbVotes / ins * 100) : 0;
-    h += '<div class="count"><b>' + v.nbVotes + "</b><span>réponse" + (v.nbVotes > 1 ? "s" : "") + " sur " + ins + " connecté" + (ins > 1 ? "s" : "") + "</span></div>" +
-      '<div class="meter"><i style="width:' + pct + '%"></i></div>';
-    if (v.finA) h += '<div class="clock"><span class="cd cd-text" data-fin="' + v.finA + '" data-start="' + v.ouvertA + '">' + clock(v.finA - srvNow()) + '</span><div class="cd cd-bar" data-fin="' + v.finA + '" data-start="' + v.ouvertA + '"><i></i></div></div>';
-    h += '<div class="who">' + S.participants.map(function (p) { return '<span class="' + (p.aVote ? "v" : "") + '">' + (p.aVote ? "✓ " : "") + esc(p.prenom) + "</span>"; }).join("") + "</div>";
-    h += '<p class="note">Les choix restent masqués jusqu’à la clôture du vote.</p>';
+    h += '<div class="count"><b id="lc">0</b><span id="lcl"></span></div><div class="meter"><i id="lm" style="width:0"></i></div>';
+    if (v.finA) {
+      var tot = Math.max(1, v.finA - v.ouvertA), ecoule = Math.max(0, srvNow() - v.ouvertA);
+      h += '<div class="clock"><span class="cd cd-text" data-fin="' + v.finA + '" data-start="' + v.ouvertA + '">' + clock(v.finA - srvNow()) + '</span>' +
+        '<div class="cd-bar"><i class="tick drain" style="animation-duration:' + (tot / 1000).toFixed(2) + 's;animation-delay:-' + (ecoule / 1000).toFixed(2) + 's"></i></div></div>';
+    }
+    h += '<div class="who" id="lw"></div><p class="note">Les choix restent masqués jusqu’à la clôture du vote.</p>';
   } else if (v.etat === "clos") {
     h += '<div class="hwrap">' + histoHTML(v.histo, v.nbVotes, v.bonne, false) + "</div>";
     if (v.bonne) h += '<p class="note">' + v.histo[v.bonne] + " bonne" + (v.histo[v.bonne] > 1 ? "s" : "") + " réponse" + (v.histo[v.bonne] > 1 ? "s" : "") + " sur " + v.nbVotes + (v.nbVotes ? " (" + Math.round(v.histo[v.bonne] / v.nbVotes * 100) + " %)" : "") + ".</p>";
@@ -587,14 +664,32 @@ function detailHTML(v) {
 }
 document.addEventListener("toggle", function (e) { if (e.target.id === "det") ST.detOpen = e.target.open; }, true);
 
+function bindActs(el) { $$("[data-act]", el).forEach(function (b) { b.onclick = function () { doAction(b.dataset.act); }; }); }
+function updateOpenLive() {
+  var S = ST.suivi, v = S.videos[ST.sel], ins = S.participants.length, lc = $("#lc"); if (!lc || !v) return;
+  lc.textContent = v.nbVotes;
+  $("#lcl").textContent = "réponse" + (v.nbVotes > 1 ? "s" : "") + " sur " + ins + " connecté" + (ins > 1 ? "s" : "");
+  $("#lm").style.width = (ins ? Math.min(100, v.nbVotes / ins * 100) : 0) + "%";
+  var sig = S.participants.map(function (p) { return p.pid + (p.aVote ? 1 : 0); }).join(), w = $("#lw");
+  if (w.dataset.s !== sig) {
+    w.dataset.s = sig;
+    w.innerHTML = S.participants.map(function (p) { return '<span class="' + (p.aVote ? "v" : "") + '">' + (p.aVote ? "✓ " : "") + esc(p.prenom) + "</span>"; }).join("");
+  }
+}
 function paintVideoLive() {
   var el = $("#vlive"); if (!el) return;
   var v = ST.suivi.videos[ST.sel];
+  if (v.etat === "ouvert") {
+    var key = "open:" + ST.sel + ":" + v.ouvertA + ":" + v.finA + ":" + ST.suivi.session.etat;
+    if (ST.liveKey !== key || !$("#lc", el)) { ST.liveKey = key; ST.lastLive = ""; el.innerHTML = liveHTML(); bindActs(el); }
+    updateOpenLive();
+    return;
+  }
+  ST.liveKey = "";
   if (v.etat === "clos") ensureBilan(v);
   var html = liveHTML();
   if (html === ST.lastLive) return;
-  ST.lastLive = html; el.innerHTML = html; animateHisto(el);
-  $$("[data-act]", el).forEach(function (b) { b.onclick = function () { doAction(b.dataset.act); }; });
+  ST.lastLive = html; el.innerHTML = html; animateHisto(el); bindActs(el);
 }
 function ensureBilan(v) {
   var sig = ST.sel + ":" + v.nbVotes + ":" + v.etat;
@@ -605,7 +700,7 @@ function ensureBilan(v) {
 
 function doAction(k) {
   var code = ST.code, v = ST.suivi.videos[ST.sel], p;
-  if (k === "suivante") { ST.sel = Math.min(ST.suivi.videos.length - 1, ST.sel + 1); ST.lastLive = ""; ST.bilanSig = ""; paintChips(); if (ST.tab === "video") paintVideoStatic(); if (ST.proj) paintProj(); return; }
+  if (k === "suivante" || k === "precedente") { moveSel(k === "suivante" ? 1 : -1); return; }
   if (k === "ouvrir") { var d = $("#vd") ? $("#vd").value : ""; p = mut(function () { return api("admin.ouvrir", { code: code, video: ST.sel, duree: d === "" ? undefined : +d }); }); }
   else if (k === "rouvrir") p = mut(function () { return api("admin.ouvrir", { code: code, video: ST.sel, duree: v.duree == null ? undefined : v.duree }); });
   else if (k === "clore") p = mut(function () { return api("admin.clore", { code: code, video: ST.sel }); });
@@ -616,6 +711,13 @@ function doAction(k) {
     });
   }
   if (p) p.then(function () { ST.bilanSig = ""; return poll(true); }).catch(fail);
+}
+function moveSel(d) {
+  var t = Math.max(0, Math.min(ST.suivi.videos.length - 1, ST.sel + d));
+  if (t === ST.sel) return;
+  ST.sel = t; ST.lastLive = ""; ST.liveKey = ""; ST.bilanSig = ""; paintChips();
+  if (ST.tab === "video") paintVideoStatic();
+  if (ST.proj) paintProj();
 }
 function mainAction() {
   if (!ST.suivi || ST.suivi.session.etat !== "active") return;
@@ -774,47 +876,69 @@ function dlgQR() {
 /* =============== Projection =============== */
 function openProj() {
   if (!ST.suivi) return;
-  ST.proj = true; ST.projKey = ""; $("#proj").hidden = false;
+  ST.proj = true; ST.projKey = "";
+  var P_ = $("#proj"); P_.hidden = false;
+  P_.innerHTML = '<div class="ptop"><div class="ptitle" id="ptitle"></div><div class="pctl"><button id="pq" type="button">QR (Q)</button><button id="pf" type="button">Plein écran (F)</button><button id="px" type="button">Fermer (Échap)</button></div></div>' +
+    '<div class="pbody" id="pbody"></div><div class="pkey">Espace : étape suivante · ← : vidéo précédente</div>' +
+    '<div class="pnav"><button id="pp" type="button" aria-label="Vidéo précédente">' + ICO.prev + '<span>Précédente</span></button><button id="pa" type="button"></button></div>';
+  $("#pq").onclick = function () { ST.forceQR = !ST.forceQR; paintProj(); };
+  $("#pf").onclick = toggleFS; $("#px").onclick = function () { closeProj(); };
+  $("#pp").onclick = function () { doAction("precedente"); };
+  $("#pa").onclick = function () { mainAction(); };
   try { if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {}); } catch (e) {}
   paintProj(); showCtl();
 }
 function closeProj(silent) {
   if (!ST.proj && !silent) return;
+  var was = ST.proj;
   ST.proj = false; $("#proj").hidden = true; $("#proj").innerHTML = "";
   if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
+  if (was && ST.suivi && $("#tabc")) { ST.lastLive = ""; ST.liveKey = ""; paintChips(); if (ST.tab === "video") paintVideoStatic(); }
 }
 function showCtl() { var p = $("#proj"); p.classList.add("show-ctl"); clearTimeout(ST.ctlTimer); ST.ctlTimer = setTimeout(function () { p.classList.remove("show-ctl"); }, 3000); }
 $("#proj").addEventListener("mousemove", showCtl);
 
 function paintProj() {
-  if (!ST.proj || !ST.suivi) return;
-  var S = ST.suivi, s = S.session, cur = s.courant >= 0 ? S.videos[s.courant] : null, mode = "wait";
-  if (cur && !ST.forceQR) mode = cur.etat === "ouvert" ? "open" : cur.etat === "clos" ? (cur.revele ? "result" : "closed") : "wait";
-  var url = voteURL(s.code), key = mode + ":" + s.courant + ":" + (cur ? cur.ouvertA : "") + ":" + (mode === "result" ? cur.nbVotes + ":" + cur.bonne : "") + ":" + (mode === "closed" ? cur.nbVotes : "");
-  var P_ = $("#proj");
+  if (!ST.proj || !ST.suivi || !$("#pbody")) return;
+  var S = ST.suivi, s = S.session, openIdx = -1;
+  S.videos.forEach(function (v, i) { if (v.etat === "ouvert") openIdx = i; });
+  if (openIdx >= 0 && ST.sel !== openIdx) { ST.sel = openIdx; ST.lastLive = ""; ST.liveKey = ""; ST.bilanSig = ""; }
+  var ti = ST.sel, cur = S.videos[ti], mode = "wait";
+  if (cur && !ST.forceQR) {
+    if (cur.etat === "ouvert") mode = "open";
+    else if (cur.etat === "clos") mode = cur.revele ? "result" : "closed";
+    else if (S.videos.slice(0, ti).some(function (v) { return v.etat !== "attente"; })) mode = "next";
+  }
+  var titreCustom = cur && cur.titre && !/^Vidéo \d+$/.test(cur.titre) ? cur.titre : "";
+  var url = voteURL(s.code), key = mode + ":" + ti + ":" + (cur ? cur.ouvertA : "") + ":" + (mode === "result" ? cur.nbVotes + ":" + cur.bonne : "") + ":" + (mode === "closed" ? cur.nbVotes : "") + ":" + (mode === "next" ? titreCustom : "");
   if (key !== ST.projKey) {
     ST.projKey = key; var body = "", qr = '<div class="pqr"><div>' + qrSVG(url) + "</div><span>" + esc(s.code) + "</span></div>";
     if (mode === "wait") {
       body = '<div class="pw"><div class="pw-qr">' + qrSVG(url) + '</div><div class="pw-txt"><h2>Rejoignez<br>la session</h2><div class="psub">Scannez le QR code avec votre téléphone</div>' +
         '<div class="pw-code">' + esc(s.code) + '</div><div class="pw-url">' + esc(url.replace(/^https?:\/\//, "")) + '</div></div></div><div class="pnames" id="pnames"></div>';
+    } else if (mode === "next") {
+      body = '<div class="psub">Prochaine vidéo</div><h2>Vidéo ' + (ti + 1) + "</h2>" + (titreCustom ? '<div class="psub">' + esc(titreCustom) + "</div>" : "") + qr;
     } else if (mode === "open") {
-      body = '<div class="psub">Vidéo ' + (s.courant + 1) + '</div><h2>Votez maintenant</h2>' +
-        (cur.finA ? '<div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="rb" cx="100" cy="100" r="88"/><circle class="rf cd" cx="100" cy="100" r="88" data-fin="' + cur.finA + '" data-start="' + cur.ouvertA + '" data-circ="553"/></svg><span class="cd cd-text" data-fin="' + cur.finA + '" data-start="' + cur.ouvertA + '"></span></div>' : '<div style="height:20px"></div>') +
+      var ring = "";
+      if (cur.finA) {
+        var tot = Math.max(1, cur.finA - cur.ouvertA), ecoule = Math.max(0, srvNow() - cur.ouvertA);
+        ring = '<div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="rb" cx="100" cy="100" r="88"/><circle class="rf tick" cx="100" cy="100" r="88" style="animation-duration:' + (tot / 1000).toFixed(2) + 's;animation-delay:-' + (ecoule / 1000).toFixed(2) + 's"/></svg>' +
+          '<span class="cd cd-text" data-fin="' + cur.finA + '" data-start="' + cur.ouvertA + '"></span></div>';
+      } else ring = '<div style="height:20px"></div>';
+      body = '<div class="psub">Vidéo ' + (ti + 1) + '</div><h2>Votez maintenant</h2>' + ring +
         '<div class="pcount"><span id="pc">0</span><small id="pt"></small></div><div class="pmeter"><i id="pm"></i></div>' + qr;
     } else if (mode === "closed") {
-      body = '<div class="psub">Vidéo ' + (s.courant + 1) + '</div><h2>Vote clos</h2><div class="psub">' + cur.nbVotes + " réponse" + (cur.nbVotes > 1 ? "s" : "") + " enregistrée" + (cur.nbVotes > 1 ? "s" : "") + "</div>" + qr;
+      body = '<div class="psub">Vidéo ' + (ti + 1) + '</div><h2>Vote clos</h2><div class="psub">' + cur.nbVotes + " réponse" + (cur.nbVotes > 1 ? "s" : "") + " enregistrée" + (cur.nbVotes > 1 ? "s" : "") + "</div>" + qr;
     } else {
       var b = cur.bonne, sub = "";
       if (b) { sub = "Bonne réponse : " + P[b].nom + (cur.nbVotes ? " — " + Math.round(cur.histo[b] / cur.nbVotes * 100) + " % ont trouvé" : ""); }
       else sub = cur.nbVotes + " réponse" + (cur.nbVotes > 1 ? "s" : "");
-      body = '<div class="psheet"><div class="psh-t">Vidéo ' + (s.courant + 1) + (cur.titre && !/^Vidéo \d+$/.test(cur.titre) ? " — " + esc(cur.titre) : "") + '</div><div class="psh-s">' + esc(sub) + "</div>" +
+      body = '<div class="psheet"><div class="psh-t">Vidéo ' + (ti + 1) + (titreCustom ? " — " + esc(titreCustom) : "") + '</div><div class="psh-s">' + esc(sub) + "</div>" +
         histoHTML(cur.histo, cur.nbVotes, b, true) + "</div>" + qr;
     }
-    P_.innerHTML = '<div class="ptop"><div class="ptitle">' + esc(s.titre) + '</div><div class="pctl"><button id="pq" type="button">QR (Q)</button><button id="pf" type="button">Plein écran (F)</button><button id="px" type="button">Fermer (Échap)</button></div></div>' +
-      '<div class="pbody">' + body + '</div><div class="pkey">Espace : étape suivante</div>';
-    $("#pq").onclick = function () { ST.forceQR = !ST.forceQR; paintProj(); };
-    $("#pf").onclick = toggleFS; $("#px").onclick = function () { closeProj(); };
-    if (mode === "result") animateHisto(P_);
+    $("#ptitle").textContent = s.titre;
+    $("#pbody").innerHTML = body;
+    if (mode === "result") animateHisto($("#pbody"));
   }
   if (mode === "wait") {
     var names = $("#pnames"); if (names) {
@@ -826,6 +950,10 @@ function paintProj() {
     var ins = S.participants.length; $("#pc").textContent = cur.nbVotes; $("#pt").textContent = "/ " + ins;
     $("#pm").style.width = (ins ? Math.min(100, cur.nbVotes / ins * 100) : 0) + "%";
   }
+  var p1 = s.etat === "active" ? primaryFor(cur) : null, pa = $("#pa");
+  pa.hidden = !p1;
+  if (p1 && pa.textContent !== p1.label) pa.textContent = p1.label;
+  $("#pp").disabled = ti === 0 || openIdx >= 0;
 }
 function toggleFS() { try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (e) {} }
 
@@ -834,6 +962,7 @@ document.addEventListener("keydown", function (e) {
   var tag = (e.target.tagName || "").toLowerCase();
   if (tag === "input" || tag === "textarea" || tag === "select") return;
   if (e.key === "Escape") closeProj();
+  else if (e.key === "ArrowLeft") { e.preventDefault(); if (!$("#pp").disabled) doAction("precedente"); }
   else if (e.key === " " || e.code === "Space") { e.preventDefault(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); mainAction(); }
   else if (e.key === "q" || e.key === "Q") { ST.forceQR = !ST.forceQR; paintProj(); }
   else if (e.key === "f" || e.key === "F") toggleFS();
@@ -844,10 +973,8 @@ document.addEventListener("fullscreenchange", function () { if (!document.fullsc
 setInterval(function () {
   var late = false;
   $$("[data-fin]").forEach(function (el) {
-    var fin = +el.dataset.fin, start = +el.dataset.start, rest = fin - srvNow(), tot = Math.max(1, fin - start);
+    var rest = +el.dataset.fin - srvNow();
     if (el.classList.contains("cd-text")) el.textContent = clock(rest);
-    if (el.classList.contains("cd-bar")) el.style.setProperty("--p", Math.max(0, Math.min(1, rest / tot)));
-    if (el.classList.contains("rf")) el.style.strokeDashoffset = (+el.dataset.circ) * (1 - Math.max(0, Math.min(1, rest / tot)));
     if (rest < -1700) late = true;
   });
   if (late && ST.code) poll(false);
